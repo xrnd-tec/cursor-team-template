@@ -15,3 +15,9 @@ Thumbs.db
 *.pem
 *.key
 credentials.json
+
+# Node / Vite
+node_modules/
+dist/
+*.local
+*.log

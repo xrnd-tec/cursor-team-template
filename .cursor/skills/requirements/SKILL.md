@@ -18,9 +18,10 @@ The team has **3 people: Leader, FE (screens), BE (data and rules)**. The requir
 
 Write these into the requirements as they are. Do not ask about them.
 
-- No server. Data is kept only in the browser with `localStorage`
-- It runs by double-clicking `index.html` (no Node.js, no build step, no external libraries)
-- One `index.html`, with **2–3 views** switched by buttons or tabs inside the page (no login, no page-to-page links)
+- React + TypeScript (Vite). It runs with `npm run dev` and opens in the browser
+- No server and no database. Data is kept only in the browser with `localStorage`
+- **2–3 views** switched by buttons or tabs inside the app (no login, no router library)
+- No libraries other than what the template already has (React, Vite, TypeScript)
 - One user at a time on one computer
 
 ## How to run it
@@ -93,8 +94,9 @@ Above all, **do not move on while “Out of scope” is empty**. If it is empty,
 
 ## Premises
 
+- React + TypeScript (Vite). Runs with `npm run dev`
 - No server. Data only in the browser (`localStorage`)
-- Runs by double-clicking `index.html`. No Node.js, no build step, no external libraries
+- No libraries other than React, Vite and TypeScript
 ```
 
 Unless told otherwise, save it to **`docs/requirements.md`**.
@@ -128,4 +130,4 @@ If someone says “oh, and also this”, **do not go and edit the code**. Add on
 - Writing code, or creating files other than the requirements file
 - Going back and forth with questions (two rounds total, maximum)
 - Growing the requirements on your own (never add a feature nobody asked for)
-- Adding a server, login, or external libraries
+- Adding a server, login, or libraries the template does not have

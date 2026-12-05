@@ -33,7 +33,10 @@ If there are uncommitted changes, **stop** and ask the user what to do with them
 ```bash
 git switch main
 git pull
+npm install
 ```
+
+`npm install` brings in what teammates added to `package.json`. If it fails, show the error and stop. If `npm` is not found, tell them to install Node.js 22 or later from https://nodejs.org and open the terminal again.
 
 ### 4. Pick the Issue
 
@@ -93,7 +96,8 @@ Show, in the user's language:
 
 1. **The Issue**: number, title, role, "what to do", "done when" and "files touched" from the body. Remind them to change **only the files listed** (they belong to their role)
 2. **What to send next**: open a **new chat** and send only the "what to do" part. The "done when" and "do not change other features" are already covered by the team rules (`.cursor/rules/`)
-3. **When opening the PR**: write `Closes #<number>` in the PR description. The Issue closes automatically when the PR is merged into main
+3. **How to check**: `npm run dev`, open the address it shows, and check each "done when". Then stop it and run `npm run build`: it must pass (this is the type check)
+4. **When opening the PR**: write `Closes #<number>` in the PR description. The Issue closes automatically when the PR is merged into main. A teammate (not you) reads it, checks it the same way on the branch, and merges
 
 Then stop.
 
