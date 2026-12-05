@@ -1,6 +1,6 @@
 ---
 name: requirements
-description: Use only when the user explicitly invokes `/requirements` or explicitly asks to write a requirements document. Do not use for ordinary build requests. Interviews someone about what they want to build and turns it into a requirements document covering four sections — what it does, the screen, the interactions, and what is out of scope. Does not write code.
+description: Use only when the user explicitly invokes `/requirements` or explicitly asks to write a requirements document. Do not use for ordinary build requests. Interviews a 3-person team (Leader, FE, BE) about the app they were given and turns it into a requirements document — what it does, data, rules, screens, interactions, and what is out of scope — big enough to split into about 15 tasks. Does not write code.
 ---
 
 # Write the requirements
@@ -8,22 +8,34 @@ description: Use only when the user explicitly invokes `/requirements` or explic
 Use this skill only when the user explicitly calls `/requirements` or explicitly asks for a requirements document.
 If the user simply asks you to build something, do not use this skill; build normally.
 
-A skill for interviewing someone about what they want to build and turning it into **requirements in a shape you can hand to an AI**.
+A skill for interviewing a team about what they want to build and turning it into **requirements in a shape you can hand to an AI**.
+
+The team has **3 people: Leader, FE (screens), BE (data and rules)**. The requirements must be big enough to split into **about 15 tasks, about 5 per role**. A one-screen toy is too small: there has to be real data with rules for BE, and several views for FE.
 
 **Do not write code.** Do not start implementing until the requirements are settled.
+
+## Fixed premises (every theme)
+
+Write these into the requirements as they are. Do not ask about them.
+
+- No server. Data is kept only in the browser with `localStorage`
+- It runs by double-clicking `index.html` (no Node.js, no build step, no external libraries)
+- One `index.html`, with **2–3 views** switched by buttons or tabs inside the page (no login, no page-to-page links)
+- One user at a time on one computer
 
 ## How to run it
 
 ### 1. Ask everything at once (one round only)
 
-Do not dribble the questions out. **Ask these four together, in one message.**
+Do not dribble the questions out. **Ask these five together, in one message.**
 
 ```
-1. What are you building (one sentence)?
-2. What has to work before you would call it done (2–4 things)?
-3. What is visible on screen, and what can be clicked?
-4. Is there anything you are deliberately NOT building this time
-   (things you could add later, things it works fine without)?
+1. What are you building, and for whom (one sentence)?
+2. What has to work before you would call it done (6–10 things)?
+3. What data does it keep? (2–3 kinds, e.g. products and orders; what each one has)
+4. What rules does it follow that an AI would not guess? (at least 3, with numbers:
+   limits, prices, states, what is refused)
+5. What are the 2–3 views, what is on each, and what is deliberately NOT built this time?
 ```
 
 If the answers are thin, you get **one follow-up round at most**. After that, fill the gaps yourself and confirm.
@@ -32,9 +44,17 @@ If the answers are thin, you get **one follow-up round at most**. After that, fi
 
 Where an answer is thin, **propose something and ask “is this right?”** Do not make them design it from nothing.
 
-Above all, **do not move on while “out of scope” is empty**. If it is empty, name three things that people commonly leave out for this kind of project and let them pick.
+Check that the requirements contain all of these. If one is missing, propose it:
 
-> Example (for a game): difficulty levels / a time limit / score or leaderboard / animation / external libraries / saving (fine if a reload wipes it)
+- **2–3 kinds of data**, and at least one link between them (e.g. an order points to a product)
+- **Something whose state changes** (e.g. stock goes down, an order goes from “new” to “done”)
+- **At least 3 project-specific rules with numbers**, including at least one thing that is **refused** with a message (e.g. “cannot order more than the stock: show ‘Out of stock’”)
+- **Something that is calculated** from the data (a total, a count, a ranking)
+- **2–3 views**
+
+Above all, **do not move on while “Out of scope” is empty**. If it is empty, name three things that people commonly leave out for this kind of project and let them pick.
+
+> Example: login / several users / a real server / printing / external libraries / undo / export to a file
 
 ### 3. Write the requirements out
 
@@ -45,11 +65,22 @@ Above all, **do not move on while “out of scope” is empty**. If it is empty,
 
 ## What it does
 
-- (bullets, 3–7 of them)
+- (bullets, 6–10 of them)
 
-## Screen
+## Data
 
-- (what is visible / how it is laid out)
+- (kind of data): (what it has, e.g. name, price, stock)
+- (kind of data): (what it has, and which other data it points to)
+- Saved in `localStorage`. Reloading the page keeps it
+
+## Rules
+
+- (one rule per line, with numbers. Include what is refused and the message shown)
+
+## Views
+
+- (view name): (what is visible / what can be clicked)
+- (view name): ...
 
 ## Interactions
 
@@ -59,26 +90,32 @@ Above all, **do not move on while “out of scope” is empty**. If it is empty,
 ## Out of scope
 
 - (what you are not building this time)
+
+## Premises
+
+- No server. Data only in the browser (`localStorage`)
+- Runs by double-clicking `index.html`. No Node.js, no build step, no external libraries
 ```
 
 Unless told otherwise, save it to **`docs/requirements.md`**.
 
 ### 4. Confirm
 
-Once it is written, check **just these two points** out loud.
+Once it is written, check **just these three points** out loud.
 
-- Does “What it does” contain a **rule specific to this project that an AI would not guess on its own**?
+- Does “Rules” contain **at least 3 rules specific to this project that an AI would not guess on its own**, with numbers?
+- Is there enough for about 15 tasks: 2–3 kinds of data, 2–3 views, something refused, something calculated?
 - Is there at least one item under “Out of scope”?
 
 ## Rules for writing it
 
 | Write it like this | Not like this |
 |---|---|
-| If the two cards do not match, flip them back after 1 second | Flip them back nicely |
-| Lay the cards out in a 4×4 grid | Lay them out so they look good |
-| At most two cards can be face up at a time (a third click does nothing) | Prevent weird interactions |
+| If stock is 0, the “Buy” button is grey and does nothing | Handle out-of-stock properly |
+| One order can have at most 5 items | Limit big orders |
+| The total shows the sum of price × quantity, with tax 10% added | Show the price |
 
-- **Put numbers in** (how many cards, how many seconds, how many items)
+- **Put numbers in** (how many, how much, how many seconds)
 - **One idea per line**
 - Do not write implementation (library names, function names). Write **what happens**, not how
 
@@ -91,3 +128,4 @@ If someone says “oh, and also this”, **do not go and edit the code**. Add on
 - Writing code, or creating files other than the requirements file
 - Going back and forth with questions (two rounds total, maximum)
 - Growing the requirements on your own (never add a feature nobody asked for)
+- Adding a server, login, or external libraries

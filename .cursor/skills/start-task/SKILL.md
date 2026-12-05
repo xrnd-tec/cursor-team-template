@@ -1,6 +1,6 @@
 ---
 name: start-task
-description: Use only when the user explicitly invokes `/start-task` (optionally with an Issue number, e.g. `/start-task 5`) or explicitly asks to start a task from a GitHub Issue. Picks an unassigned Issue, assigns it to the user, creates a fresh branch from the latest main, and shows what to do. Does not write code.
+description: Use only when the user explicitly invokes `/start-task` (optionally with a role, e.g. `/start-task FE`, or an Issue number, e.g. `/start-task 5`) or explicitly asks to start a task from a GitHub Issue. Picks an unassigned Issue, assigns it to the user, creates a fresh branch from the latest main, and shows what to do. Does not write code.
 ---
 
 # Start a task
@@ -39,20 +39,26 @@ git pull
 
 If the user gave a number (`/start-task 5`), use it and go to step 5.
 
-Otherwise, list the open Issues and show **who has what**:
+The team has three roles: **Leader, FE, BE**. Each Issue title has its role, e.g. `Task 4 [FE]: Product list view`. If the user gave a role (`/start-task FE`), use it. If not, ask which role they have.
+
+List the open Issues and show **who has what**:
 
 ```bash
-gh issue list --state open --json number,title,assignees
+gh issue list --state open --json number,title,assignees,body
 ```
 
-Show them in two groups:
+Show the Issues **of the user's role** in two groups:
 
 - **Free** (no assignee) — these can be started
 - **Taken** (with the assignee's name) — these cannot
 
-Ask which free Issue to start. If there are no free Issues, say so and stop.
+For each free Issue, read “Depends on” in the body. If a task it depends on is still open, mark it **waiting for #<number>** and suggest a free Issue that is not waiting, if there is one.
 
-**Task 1 goes first.** If the Issue for Task 1 is still open and the user picks a different one, tell them the other tasks are built on top of Task 1 and ask them to confirm.
+Ask which free Issue to start. If there are no free Issues of their role, say so, show how many free Issues the other roles have, and stop. Do not pick another role's Issue for them.
+
+If the user picks an Issue of **another role**, tell them each role owns its own files (another role's task means touching a teammate's files), and ask them to agree with that teammate first. Go on only if they confirm.
+
+**Task 1 (Leader) goes first.** If the Issue for Task 1 is still open and the user picks a different one, tell them the other tasks are built on top of Task 1 and ask them to confirm.
 
 ### 5. Claim it
 
@@ -85,7 +91,7 @@ git switch -c feature/<number>-<short-name>
 
 Show, in the user's language:
 
-1. **The Issue**: number, title, "what to do" and "done when" from the body
+1. **The Issue**: number, title, role, "what to do", "done when" and "files touched" from the body. Remind them to change **only the files listed** (they belong to their role)
 2. **What to send next**: open a **new chat** and send only the "what to do" part. The "done when" and "do not change other features" are already covered by the team rules (`.cursor/rules/`)
 3. **When opening the PR**: write `Closes #<number>` in the PR description. The Issue closes automatically when the PR is merged into main
 
