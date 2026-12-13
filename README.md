@@ -30,13 +30,14 @@ Không có server hay cơ sở dữ liệu. Dữ liệu được lưu trong `loc
 | Vai trò | Làm gì | File phụ trách |
 |---|---|---|
 | Leader | Khung ứng dụng, kiểu dữ liệu (giao ước giữa FE và BE), chuyển màn hình, kiểm tra cuối | `src/App.tsx`, `src/types.ts`, `docs/api.md`, `README.md` |
-| FE | Màn hình người dùng nhìn thấy và bấm vào (component React), hiển thị kết quả và lỗi | `src/components/*.tsx`, `src/styles/*.css` |
+| FE | Màn hình người dùng nhìn thấy và bấm vào (component React), hiển thị kết quả và lỗi, giao diện chung (màu・chữ・khoảng cách・nút) | `src/components/*.tsx`, `src/styles/*.css` |
 | BE | Dữ liệu và quy tắc: lưu, đọc, kiểm tra, tính toán. TypeScript thuần, không dùng React | `src/api/*.ts`, `src/store.ts`, `src/rules.ts` |
 
 - `src/types.ts` là giao ước giữa FE và BE. Muốn đổi thì FE và BE thống nhất trước, rồi Leader sửa
 - FE chỉ gọi các hàm trong `src/api/`. FE không đọc `localStorage` trực tiếp
 - Các hàm của BE là `async` và trả về `Promise`, giống như một server thật. Khi lỗi thì `throw new Error("thông báo")`
 - Không dùng `any`. Không thêm thư viện ngoài React, Vite, TypeScript
+- Giao diện chung nằm ở `src/styles/base.css` (đã được import trong `src/main.tsx`). Đổi màu theo mục "Look" (giao diện) trong `docs/requirements.md` ở task ngay sau Task 1, rồi mọi màn hình đều dùng các class trong file này. Đừng để phần giao diện đến cuối
 
 ## Cách làm việc
 

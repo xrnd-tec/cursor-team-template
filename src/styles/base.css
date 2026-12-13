@@ -1,0 +1,208 @@
+/*
+  Base look for the whole app (FE owns this file).
+  Change the colors under :root to match the "Look" section of docs/requirements.md.
+  Use these classes in components instead of writing new styles for every screen,
+  so every view looks the same.
+*/
+
+:root {
+  --color-main: #2f6f73;       /* buttons, active tab, links */
+  --color-main-dark: #24575a;  /* hover */
+  --color-accent: #f2a541;     /* highlights, badges */
+  --color-bg: #f6f4ef;         /* page background */
+  --color-surface: #ffffff;    /* cards, tables, forms */
+  --color-text: #22272b;
+  --color-muted: #6b7378;
+  --color-border: #dcd8cf;
+  --color-error: #c0392b;
+  --color-success: #2e8b57;
+
+  --radius: 10px;
+  --space: 16px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --font: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Hiragino Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Page frame: a header on top, the content in the middle */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 1.5) var(--space);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+  margin-bottom: calc(var(--space) * 1.5);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+/* Tabs that switch between views */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: calc(var(--space) * 1.5);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.tab {
+  padding: 10px 18px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab.active {
+  border-bottom-color: var(--color-main);
+  color: var(--color-main);
+}
+
+/* A white box that groups related things */
+.card {
+  padding: calc(var(--space) * 1.25);
+  margin-bottom: var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+/* Cards side by side (menus, products, seats ...) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space);
+}
+
+/* Buttons */
+button,
+.button {
+  padding: 10px 20px;
+  border: 1px solid var(--color-main);
+  border-radius: var(--radius);
+  background: var(--color-main);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--color-main-dark);
+}
+
+button.secondary {
+  background: var(--color-surface);
+  color: var(--color-main);
+}
+
+button:disabled {
+  border-color: var(--color-border);
+  background: var(--color-border);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+button.tab {
+  border-radius: 0;
+}
+
+/* Forms */
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-main);
+  outline: 2px solid color-mix(in srgb, var(--color-main) 25%, transparent);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+th {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Messages */
+.error {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.success {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* A big number or total */
+.total {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
