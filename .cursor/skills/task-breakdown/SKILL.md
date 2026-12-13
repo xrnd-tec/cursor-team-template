@@ -46,11 +46,12 @@ Make **about 5 tasks per role** (about 15 in total; 12–18 is fine, and each ro
 
 Cut in this order:
 
-1. **Task 1 (Leader): the skeleton that runs.** `src/types.ts` with every data type and API function type, `docs/api.md`, and `src/App.tsx` with a placeholder for each view and the buttons that switch between them. Also an empty file for every file in the table above, and `src/api/` with every function **returning fake fixed data** that matches the types, so FE can build screens before BE is done. Done when: `npm run dev` shows the views, switching works, and `npm run build` passes
-2. **Right after Task 1, each role has a task it can start at once.** FE builds components against the fake API; BE replaces the fake answers with real data and rules **without changing the types in `src/types.ts`**
-3. **BE tasks**: saving and reading each kind of data → each rule (one rule per task, including what is refused and its message) → each calculation
-4. **FE tasks**: one view or component per task → showing error messages thrown by the API → small interactions (disabled buttons, confirmation)
-5. **Leader tasks**: putting a finished FE component into its view in `src/App.tsx`, sample data on first start, changing `src/types.ts` and `docs/api.md` when FE and BE agree to, the README (how to run, the 1 operation to show), and a last task that runs the whole flow and lists what still fails
+1. **Task 1 (Leader): the skeleton that runs.** `src/types.ts` with every data type and API function type, `docs/api.md`, and `src/App.tsx` with a placeholder for each view and the buttons that switch between them. Also an empty file for every file in the table above (`src/styles/base.css` already exists and is imported in `src/main.tsx`; keep it), and `src/api/` with every function **returning fake fixed data** that matches the types, so FE can build screens before BE is done. Done when: `npm run dev` shows the views, switching works, and `npm run build` passes
+2. **Task 2 (FE): the look, right after Task 1.** Set the colors in `src/styles/base.css` to the “Look” section of the requirements, and make every view use the shared header, tabs, cards and buttons. Done when: every view has the team's colors and no view shows plain, unstyled HTML. **Never put the look at the end**: tasks at the end get dropped when time runs out, and the app is shown as bare HTML
+3. **Right after Task 1, each role has a task it can start at once.** FE builds components against the fake API; BE replaces the fake answers with real data and rules **without changing the types in `src/types.ts`**
+4. **BE tasks**: saving and reading each kind of data → each rule (one rule per task, including what is refused and its message) → each calculation
+5. **FE tasks**: one view or component per task, built on the shared classes in `src/styles/base.css` → showing error messages thrown by the API → small interactions (disabled buttons, confirmation)
+6. **Leader tasks**: putting a finished FE component into its view in `src/App.tsx`, sample data on first start, changing `src/types.ts` and `docs/api.md` when FE and BE agree to, the README (how to run, the 1 operation to show), and a last task that runs the whole flow and lists what still fails
 
 **The first task must always leave the project in a running state.** Never put a task at the front that builds a part but runs nothing.
 
@@ -101,7 +102,7 @@ End with this, in the user's language:
 
 Every task's “Done when” ends with **`npm run build` passes** (this is the type check). Before that, write something you can check with `npm run dev` open in the browser. Not the state of the code.
 
-- **FE and Leader tasks**: what you see on screen
+- **FE and Leader tasks**: what you see on screen, including that it uses the team's look (colors, cards, buttons), not plain HTML
 
 | Good | Weak |
 |---|---|
