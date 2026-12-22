@@ -28,7 +28,7 @@ Write these into the requirements as they are. Do not ask about them.
 
 ### 1. Ask everything at once (one round only)
 
-Do not dribble the questions out. **Ask these five together, in one message.**
+Do not dribble the questions out. **Ask these six together, in one message.**
 
 ```
 1. What are you building, and for whom (one sentence)?
@@ -37,6 +37,8 @@ Do not dribble the questions out. **Ask these five together, in one message.**
 4. What rules does it follow that an AI would not guess? (at least 3, with numbers:
    limits, prices, states, what is refused)
 5. What are the 2–3 views, what is on each, and what is deliberately NOT built this time?
+6. What should it look like? (the mood in a few words, and a main color —
+   e.g. "calm, like a cafe; main color brown; big buttons")
 ```
 
 If the answers are thin, you get **one follow-up round at most**. After that, fill the gaps yourself and confirm.
@@ -52,6 +54,7 @@ Check that the requirements contain all of these. If one is missing, propose it:
 - **At least 3 project-specific rules with numbers**, including at least one thing that is **refused** with a message (e.g. “cannot order more than the stock: show ‘Out of stock’”)
 - **Something that is calculated** from the data (a total, a count, a ranking)
 - **2–3 views**
+- **A look**: a mood and a main color. If the team has none, propose one that fits the theme and its users (e.g. a cafe: calm, brown and cream) and ask “is this right?”
 
 Above all, **do not move on while “Out of scope” is empty**. If it is empty, name three things that people commonly leave out for this kind of project and let them pick.
 
@@ -88,6 +91,13 @@ Above all, **do not move on while “Out of scope” is empty**. If it is empty,
 - (what happens when the user does something)
 - (also write down what does nothing, and what is not allowed)
 
+## Look
+
+- Mood: (a few words, e.g. calm, like a cafe)
+- Colors: main (color), accent (color), background (color)
+- Every view uses the same header, tabs, cards and buttons from `src/styles/base.css`
+- (anything specific: big buttons, emoji for each item, numbers large and bold ...)
+
 ## Out of scope
 
 - (what you are not building this time)
@@ -108,6 +118,7 @@ Once it is written, check **just these three points** out loud.
 - Does “Rules” contain **at least 3 rules specific to this project that an AI would not guess on its own**, with numbers?
 - Is there enough for about 15 tasks: 2–3 kinds of data, 2–3 views, something refused, something calculated?
 - Is there at least one item under “Out of scope”?
+- Does “Look” have a mood and a main color?
 
 ## Rules for writing it
 
